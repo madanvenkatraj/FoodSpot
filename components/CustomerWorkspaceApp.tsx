@@ -49,7 +49,6 @@ import {
   SwiggyZomatoRestaurantCard,
 } from '@/components/CustomerExperienceModals';
 import OrderTrackingMap from '@/components/OrderTrackingMap';
-import YantraSupportWidget from '@/components/YantraSupportWidget';
 import CustomerSupportCenter from '@/components/CustomerSupportCenter';
 import type { FoodItemRecord, OrderStatus } from '@/lib/db/models';
 import {
@@ -135,8 +134,6 @@ export default function CustomerWorkspaceApp({
   const [locationModalOpen, setLocationModalOpen] = useState(false);
   const [addAddressModalOpen, setAddAddressModalOpen] = useState(false);
   const [cartDrawerOpen, setCartDrawerOpen] = useState(false);
-  const [supportModalOrder, setSupportModalOrder] = useState<string | undefined>(undefined);
-  const [supportModalOpen, setSupportModalOpen] = useState(false);
 
   // Dish customization modal
   const [customizingFood, setCustomizingFood] = useState<FoodItemRecord | null>(null);
@@ -1845,17 +1842,6 @@ export default function CustomerWorkspaceApp({
                               : "Test 'Preparing' → 'Out for Delivery' Push"}
                           </button>
 
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setSupportModalOrder(order.orderNumber);
-                              setSupportModalOpen(true);
-                            }}
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-stone-200 bg-white px-3.5 py-2 text-xs font-bold text-stone-700 hover:bg-stone-50 cursor-pointer"
-                          >
-                            <HelpCircle className="h-3.5 w-3.5 text-orange-600" />
-                            Support
-                          </button>
                         </div>
                       </div>
 
@@ -2218,10 +2204,6 @@ export default function CustomerWorkspaceApp({
             onRefreshState={async () => {
               await refreshState(true);
             }}
-            onOpenFloatingWidget={(ordNum) => {
-              setSupportModalOrder(ordNum);
-              setSupportModalOpen(true);
-            }}
             onNotify={showToast}
           />
         )}
@@ -2539,29 +2521,6 @@ export default function CustomerWorkspaceApp({
           await refreshState(true);
           showToast('Saved new delivery address!');
         }}
-      />
-
-      <YantraSupportWidget
-        currentUser={activeUser || null}
-        orders={userOrders}
-        tickets={appData?.supportTicketReferences || []}
-        activeApiKey={
-          appData?.yantraConfig.apiKey ||
-          'ytk_Hbp3SOJN4gerV_RrDtwzxEORf3_sq4s2BLByEzZUVgTVOP4E'
-        }
-        onRefreshState={async () => {
-          await refreshState(true);
-        }}
-        externalOpenRequest={
-          supportModalOpen
-            ? {
-                open: true,
-                orderNumber: supportModalOrder,
-              }
-            : null
-        }
-        onClearExternalRequest={() => setSupportModalOpen(false)}
-        onNotify={showToast}
       />
 
       {/* Mobile Bottom Navigation */}

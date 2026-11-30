@@ -6,7 +6,6 @@ import {
   Clock,
   Copy,
   FileText,
-  HelpCircle,
   MessageSquare,
   Plus,
   RefreshCw,
@@ -43,7 +42,6 @@ interface CustomerSupportCenterProps {
   tickets: SupportTicketReferenceRecord[];
   activeApiKey: string;
   onRefreshState: () => Promise<void>;
-  onOpenFloatingWidget: (orderNumber?: string) => void;
   onNotify: (msg: string, type?: 'success' | 'error' | 'info') => void;
 }
 
@@ -53,7 +51,6 @@ export default function CustomerSupportCenter({
   tickets,
   activeApiKey,
   onRefreshState,
-  onOpenFloatingWidget,
   onNotify,
 }: CustomerSupportCenterProps) {
   const [category, setCategory] = useState<SupportTicketCategory>('Delayed deliveries');
@@ -306,15 +303,6 @@ export default function CustomerSupportCenter({
             Raise support tickets linked to your FoodSpot orders, track real-time Yantra AI Agent
             responses, poll incremental conversation updates, or reopen resolved tickets anytime.
           </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-          <button
-            onClick={() => onOpenFloatingWidget(orderNumber || undefined)}
-            className="px-4 py-2.5 rounded-xl bg-stone-900 hover:bg-orange-600 text-white text-xs font-bold transition-colors cursor-pointer flex items-center gap-2"
-          >
-            <HelpCircle className="w-4 h-4" />
-            <span>Open Floating Support Widget</span>
-          </button>
         </div>
       </div>
 

@@ -122,10 +122,6 @@ export default function AdminYantraConsole({
 
   const activeApiKey = yCfg.apiKey || 'ytk_Hbp3SOJN4gerV_RrDtwzxEORf3_sq4s2BLByEzZUVgTVOP4E';
 
-  const widgetSnippet = `<!-- yantra-support-widget:start -->
-<script src="https://www.yantraaicofounder.com/api/external/ticketing/widget.js" data-api-key="${activeApiKey}" defer></script>
-<!-- yantra-support-widget:end -->`;
-
   const handleAdminTicketAction = async (params: {
     replyMessage?: string;
     internal?: boolean;
@@ -264,32 +260,6 @@ export default function AdminYantraConsole({
 
       const currentKey =
         appData.yantraConfig.apiKey || 'ytk_Hbp3SOJN4gerV_RrDtwzxEORf3_sq4s2BLByEzZUVgTVOP4E';
-
-      // 1. Test Support Widget Script (GET /api/external/ticketing/widget.js - no key required)
-      const wJsRes = await fetch('/api/external/ticketing/widget.js');
-      const wJsText = await wJsRes.text();
-      steps.push({
-        id: 'step_1',
-        name: 'GET /api/external/ticketing/widget.js (No Key Required)',
-        mechanism: 'Widget',
-        httpStatus: wJsRes.status,
-        passed: wJsRes.status === 200 && wJsText.includes('YantraSupportWidget'),
-        summary: 'Loaded widget.js script reading data-api-key attribute.',
-      });
-
-      // 2. Test Widget Config (GET /api/external/ticketing/widget-config with x-api-key)
-      const wCfgRes = await fetch('/api/external/ticketing/widget-config', {
-        headers: { 'x-api-key': currentKey },
-      });
-      const wCfgData = await wCfgRes.json();
-      steps.push({
-        id: 'step_2',
-        name: 'GET /api/external/ticketing/widget-config (x-api-key)',
-        mechanism: 'Widget',
-        httpStatus: wCfgRes.status,
-        passed: wCfgRes.status === 200 && Boolean(wCfgData.widget),
-        summary: `Authenticated widget config: ${wCfgData.widget?.categories?.length || 0} categories loaded.`,
-      });
 
       // 3. Test Create Ticket via REST API (POST /api/external/ticketing/tickets)
       const createRes = await fetch('/api/external/ticketing/tickets', {
@@ -521,7 +491,7 @@ export default function AdminYantraConsole({
             <span>Yantra Ticketing Agent · Admin Control Center</span>
           </div>
           <h1 className="text-xl font-extrabold text-slate-900 mt-1">
-            Support Widget, Ticketing REST APIs & Webhooks
+            Ticketing REST APIs & Webhooks
           </h1>
           <p className="text-xs text-slate-600 mt-1">
             Platform: <code className="font-mono text-slate-900">{yCfg.platformUrl}</code> · Active
@@ -1148,29 +1118,8 @@ export default function AdminYantraConsole({
             </button>
           </form>
 
-          {/* Right Column: Support Widget Snippet & Endpoint Reference */}
+          {/* Right Column: Endpoint Reference */}
           <div className="lg:col-span-5 space-y-5">
-            <div className="bg-slate-900 text-white rounded-xl p-5 space-y-3">
-              <div className="flex items-center justify-between">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-orange-400">
-                  Support Widget Embed Snippet
-                </h3>
-                <button
-                  onClick={() => {
-                    navigator.clipboard?.writeText(widgetSnippet);
-                    onShowToast('Copied widget script snippet', 'info');
-                  }}
-                  className="text-xs text-slate-300 hover:text-white flex items-center gap-1 cursor-pointer"
-                >
-                  <Copy className="w-3.5 h-3.5" />
-                  <span>Copy</span>
-                </button>
-              </div>
-              <pre className="p-3 rounded-lg bg-black/50 text-[11px] font-mono text-emerald-300 overflow-x-auto whitespace-pre-wrap">
-                {widgetSnippet}
-              </pre>
-            </div>
-
             <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-2.5 text-xs">
               <h3 className="text-sm font-bold text-slate-900">
                 Active Ticketing REST Endpoints & Auth Contract
@@ -1195,16 +1144,6 @@ export default function AdminYantraConsole({
                   method: 'POST',
                   path: '/api/external/ticketing/tickets/:ticketNumber/messages',
                   auth: 'x-api-key + accessToken',
-                },
-                {
-                  method: 'GET',
-                  path: '/api/external/ticketing/widget-config',
-                  auth: 'x-api-key',
-                },
-                {
-                  method: 'GET',
-                  path: '/api/external/ticketing/widget.js',
-                  auth: 'No key',
                 },
                 {
                   method: 'POST',
