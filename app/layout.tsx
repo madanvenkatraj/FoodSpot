@@ -50,6 +50,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         className="min-h-screen bg-[#FAF9F6] text-stone-900 antialiased selection:bg-orange-600 selection:text-white font-sans"
       >
         <WorkspaceProvider>{children}</WorkspaceProvider>
+        {/* yantra-support-widget:start */}
+        <script
+          src="https://www.yantraaicofounder.com/api/external/ticketing/widget.js"
+          data-api-key="ytk_cpFZQD246Y8G_qG0AEjX5KwXPUsvTx9PP9aUO9PV8UQ5jdZu"
+          defer
+        ></script>
+        {/* yantra-support-widget:end */}
       </body>
     </html>
   );
